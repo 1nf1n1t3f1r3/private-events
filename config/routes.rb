@@ -1,4 +1,8 @@
 Rails.application.routes.draw do
+  get "events/index"
+  get "events/show"
+  get "events/new"
+  get "events/create"
   devise_for :users
   get "home/index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
@@ -15,4 +19,7 @@ Rails.application.routes.draw do
 # root "posts#index"
 
 root "home#index"
+
+root "events#index"
+resources :events, only: [ :index, :show, :new, :create ]
 end
