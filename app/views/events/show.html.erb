@@ -5,13 +5,13 @@
 
 <p><strong>Location:</strong> <%= @event.location %></p>
 <p><strong>Date:</strong> <%= @event.date.strftime("%B %d, %Y") %></p>
-<p><strong>Created by:</strong> <%= @event.creator.username %></p>
+<p><strong>Created by:</strong> <%= link_to @event.creator.username, user_path(@event.creator) %></p>
 
 <h2>Attendees:</h2>
 <% if @event.attendees.any? %>
   <ul>
     <% @event.attendees.each do |attendee| %>
-      <li><%= attendee.username %></li>
+      <li><%= link_to attendee.username, user_path(attendee) %></li>
     <% end %>
   </ul>
 <% else %>
