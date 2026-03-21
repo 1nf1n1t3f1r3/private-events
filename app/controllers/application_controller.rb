@@ -4,4 +4,17 @@ class ApplicationController < ActionController::Base
 
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
+
+  # Allow Devise to accept the username parameter
+  before_action :configure_permitted_parameters, if: :devise_controller?
+
+  protected
+
+  def configure_permitted_parameters
+    # Permit the username for sign up
+    devise_parameter_sanitizer.permit(:sign_up, keys: [ :username ])
+
+    # Optional: permit username for account update too
+    devise_parameter_sanitizer.permit(:account_update, keys: [ :username ])
+  end
 end
