@@ -10,9 +10,9 @@
 <% end %>
 
 <% if @events.any? %>
-  <ul style="list-style: none; padding: 0;">
+  <ul >
     <% @events.each do |event| %>
-      <li style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+      <li >
         <h2><%= link_to event.title, event_path(event) %></h2>
         <p><strong>Date:</strong> <%= event.date.strftime("%B %d, %Y %I:%M %p") %></p>
         <p><strong>Location:</strong> <%= event.location %></p>

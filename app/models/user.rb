@@ -6,5 +6,10 @@ class User < ApplicationRecord
 
    validates :username, presence: true, uniqueness: true
 
+  # Creating
   has_many :created_events, class_name: "Event", foreign_key: "creator_id"
+
+  # Events the user is attending
+  has_many :event_attendances, foreign_key: :user_id
+  has_many :attended_events, through: :event_attendances, source: :event
 end
