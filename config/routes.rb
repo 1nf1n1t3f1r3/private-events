@@ -20,7 +20,7 @@ Rails.application.routes.draw do
 # root "posts#index"
 
 root "events#index"
-resources :events, only: [ :index, :show, :new, :create ]
+resources :events, only: [ :index, :show, :new, :create, :edit, :update, :destroy ]
 
 ## Users
 resources :users, only: [ :show ]
