@@ -33,6 +33,19 @@
   <div class="actions" style="margin-top: 10px;">
     <%= f.submit "Create Event" %>
   </div>
+
+  <div class="field">
+    <%= f.label :private, "Private Event?" %>
+    <%= f.check_box :private %>
+  </div>
+
+<% if @users.present? %>
+  <div class="field">
+    <%= f.label :invitees, "Invite Users" %>
+    <%= f.collection_select :user_ids_to_invite, @users, :id, :username, {}, { multiple: true } %>
+  </div>
+<% end %>
+
 <% end %>
 
 <%= link_to "Back to Events", events_path, style: "display: block; margin-top: 15px;" %>

@@ -18,6 +18,18 @@
   <p>No attendees yet.</p>
 <% end %>
 
+<h2>Invitations:</h2>
+<% pending_invites = @event.event_invitations.where(status: "pending") %>
+<% if pending_invites.any? %>
+  <ul>
+    <% pending_invites.each do |invitation| %>
+      <li><%= link_to invitation.user.username, user_path(invitation.user) %> (Pending)</li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No pending invitations.</p>
+<% end %>
+
 <% if user_signed_in? %>
   <% if @event.attendees.include?(current_user) %>
     <%= button_to "Cancel Attendance", event_event_attendance_path(@event), method: :delete %>

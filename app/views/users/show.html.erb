@@ -10,7 +10,7 @@
 <ul>
   <% @user.created_events.select { |event| event.date >= Time.current }.sort_by(&:date).each do |event| %>
     <li>
-      <strong><%= event.title %></strong> -
+      <%= link_to event.title, event_path(event) %> -
       <%= event.date.strftime("%B %d, %Y %I:%M %p") %> -
       <%= event.location %>
     </li>
@@ -21,7 +21,7 @@
 <ul>
   <% @user.created_events.select { |event| event.date < Time.current }.sort_by(&:date).each do |event| %>
     <li>
-      <strong><%= event.title %></strong> -
+      <%= link_to event.title, event_path(event) %> -
       <%= event.date.strftime("%B %d, %Y %I:%M %p") %> -
       <%= event.location %>
     </li>
@@ -34,7 +34,7 @@
 <ul>
   <% @user.attended_events.select { |event| event.date >= Time.current }.sort_by(&:date).each do |event| %>
     <li>
-      <strong><%= event.title %></strong> -
+      <%= link_to event.title, event_path(event) %> -
       <%= event.date.strftime("%B %d, %Y %I:%M %p") %> -
       <%= event.location %>
     </li>
@@ -45,9 +45,25 @@
 <ul>
   <% @user.attended_events.select { |event| event.date < Time.current }.sort_by(&:date).each do |event| %>
     <li>
-      <strong><%= event.title %></strong> -
+      <%= link_to event.title, event_path(event) %> -
       <%= event.date.strftime("%B %d, %Y %I:%M %p") %> -
       <%= event.location %>
     </li>
   <% end %>
 </ul>
+
+<h2>Pending Invitations</h2>
+<% pending = @user.event_invitations.where(status: "pending") %>
+<% if pending.any? %>
+  <ul>
+    <% pending.each do |invite| %>
+      <li>
+        <%= link_to invite.event.title, event_path(invite.event) %>
+        <%= button_to "Accept", event_event_invitation_path(invite.event), method: :post %>
+        <%= button_to "Decline", event_event_invitation_path(invite.event), method: :delete %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No pending invitations.</p>
+<% end %>
