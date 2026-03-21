@@ -1,2 +1,38 @@
 <h1>Events#new</h1>
 <p>Find me in app/views/events/new.html.erb</p>
+
+<h1>Create a New Event</h1>
+
+<%= form_with(model: @event, local: true) do |f| %>
+  <% if @event.errors.any? %>
+    <div style="color: red;">
+      <h2><%= pluralize(@event.errors.count, "error") %> prohibited this event from being saved:</h2>
+      <ul>
+        <% @event.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :title %><br>
+    <%= f.text_field :title %>
+  </div>
+
+  <div class="field">
+    <%= f.label :location %><br>
+    <%= f.text_field :location %>
+  </div>
+
+  <div class="field">
+    <%= f.label :date %><br>
+    <%= f.date_select :date %>
+  </div>
+
+  <div class="actions" style="margin-top: 10px;">
+    <%= f.submit "Create Event" %>
+  </div>
+<% end %>
+
+<%= link_to "Back to Events", events_path, style: "display: block; margin-top: 15px;" %>
