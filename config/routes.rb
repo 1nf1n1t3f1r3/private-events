@@ -24,4 +24,10 @@ resources :events, only: [ :index, :show, :new, :create ]
 
 ## Users
 resources :users, only: [ :show ]
+
+# Attending
+resources :events, only: [ :index, :show, :new, :create ] do
+  # Nested route for RSVP / attendees
+  resource :event_attendance, only: [ :create, :destroy ]
+end
 end

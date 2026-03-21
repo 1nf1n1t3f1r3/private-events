@@ -7,4 +7,25 @@
 <p><strong>Date:</strong> <%= @event.date.strftime("%B %d, %Y") %></p>
 <p><strong>Created by:</strong> <%= @event.creator.username %></p>
 
+<h2>Attendees:</h2>
+<% if @event.attendees.any? %>
+  <ul>
+    <% @event.attendees.each do |attendee| %>
+      <li><%= attendee.username %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No attendees yet.</p>
+<% end %>
+
+<% if user_signed_in? %>
+  <% if @event.attendees.include?(current_user) %>
+    <%= button_to "Cancel Attendance", event_event_attendance_path(@event), method: :delete %>
+  <% else %>
+    <%= button_to "Attend Event", event_event_attendance_path(@event), method: :post %>
+  <% end %>
+<% else %>
+  <p><%= link_to "Login to RSVP", new_user_session_path %></p>
+<% end %>
+
 <%= link_to "Back to Events", events_path, style: "display: block; margin-top: 15px;" %>
