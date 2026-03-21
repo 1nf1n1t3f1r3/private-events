@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_21_122512) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_21_131334) do
   create_table "event_attendances", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.integer "event_id", null: false
@@ -20,11 +20,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_21_122512) do
     t.index ["user_id"], name: "index_event_attendances_on_user_id"
   end
 
+  create_table "event_invitations", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "event_id", null: false
+    t.string "status"
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["event_id"], name: "index_event_invitations_on_event_id"
+    t.index ["user_id"], name: "index_event_invitations_on_user_id"
+  end
+
   create_table "events", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.integer "creator_id"
     t.datetime "date"
     t.string "location"
+    t.boolean "private"
     t.string "title"
     t.datetime "updated_at", null: false
     t.index ["creator_id"], name: "index_events_on_creator_id"
@@ -45,5 +56,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_21_122512) do
 
   add_foreign_key "event_attendances", "events"
   add_foreign_key "event_attendances", "users"
+  add_foreign_key "event_invitations", "events"
+  add_foreign_key "event_invitations", "users"
   add_foreign_key "events", "users", column: "creator_id"
 end
