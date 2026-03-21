@@ -6,11 +6,47 @@
 
 <h2>Created Events</h2>
 
+<h3>Upcoming Events</h3>
 <ul>
-  <% @user.created_events.each do |event| %>
+  <% @user.created_events.select { |event| event.date >= Time.current }.sort_by(&:date).each do |event| %>
     <li>
       <strong><%= event.title %></strong> -
-      <%= event.date %> -
+      <%= event.date.strftime("%B %d, %Y %I:%M %p") %> -
+      <%= event.location %>
+    </li>
+  <% end %>
+</ul>
+
+<h3>Past Events</h3>
+<ul>
+  <% @user.created_events.select { |event| event.date < Time.current }.sort_by(&:date).each do |event| %>
+    <li>
+      <strong><%= event.title %></strong> -
+      <%= event.date.strftime("%B %d, %Y %I:%M %p") %> -
+      <%= event.location %>
+    </li>
+  <% end %>
+</ul>
+
+<h2>Attended Events</h2>
+
+<h3>Upcoming Events</h3>
+<ul>
+  <% @user.attended_events.select { |event| event.date >= Time.current }.sort_by(&:date).each do |event| %>
+    <li>
+      <strong><%= event.title %></strong> -
+      <%= event.date.strftime("%B %d, %Y %I:%M %p") %> -
+      <%= event.location %>
+    </li>
+  <% end %>
+</ul>
+
+<h3>Past Events</h3>
+<ul>
+  <% @user.attended_events.select { |event| event.date < Time.current }.sort_by(&:date).each do |event| %>
+    <li>
+      <strong><%= event.title %></strong> -
+      <%= event.date.strftime("%B %d, %Y %I:%M %p") %> -
       <%= event.location %>
     </li>
   <% end %>

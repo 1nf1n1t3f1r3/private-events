@@ -9,17 +9,32 @@
   <p><%= link_to "Sign up or Login to create an event", new_user_session_path %></p>
 <% end %>
 
-<% if @events.any? %>
-  <ul >
-    <% @events.each do |event| %>
-      <li >
-        <h2><%= link_to event.title, event_path(event) %></h2>
-        <p><strong>Date:</strong> <%= event.date.strftime("%B %d, %Y %I:%M %p") %></p>
-        <p><strong>Location:</strong> <%= event.location %></p>
-        <p><strong>Created by:</strong> <%= event.creator.username %></p>
+<h2>Upcoming Events</h2>
+<% if @upcoming_events.any? %>
+  <ul>
+    <% @upcoming_events.each do |event| %>
+      <li>
+        <%= link_to event.title, event_path(event) %> -
+        <%= event.date.strftime("%B %d, %Y %I:%M %p") %> -
+        <%= event.location %>
       </li>
     <% end %>
   </ul>
 <% else %>
-  <p>No events yet. <% if user_signed_in? %>Be the first to <%= link_to "create one", new_event_path %>!<% end %></p>
+  <p>No upcoming events.</p>
+<% end %>
+
+<h2>Past Events</h2>
+<% if @past_events.any? %>
+  <ul>
+    <% @past_events.each do |event| %>
+      <li>
+        <%= link_to event.title, event_path(event) %> -
+        <%= event.date.strftime("%B %d, %Y %I:%M %p") %> -
+        <%= event.location %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No past events.</p>
 <% end %>
