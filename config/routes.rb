@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get "users/show"
   get "events/index"
   get "events/show"
   get "events/new"
@@ -18,8 +19,9 @@ Rails.application.routes.draw do
 # Defines the root path route ("/")
 # root "posts#index"
 
-root "home#index"
-
 root "events#index"
 resources :events, only: [ :index, :show, :new, :create ]
+
+## Users
+resources :users, only: [ :show ]
 end
