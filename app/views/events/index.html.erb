@@ -3,12 +3,23 @@
 
 <h1>All Events</h1>
 
-<ul>
-  <% @events.each do |event| %>
-    <li>
-      <strong><%= event.title %></strong> -
-      <%= event.date.strftime("%B %d, %Y %I:%M %p") if event.date %> -
-      <%= event.location %>
-    </li>
-  <% end %>
-</ul>
+<% if user_signed_in? %>
+  <%= link_to "Create New Event", new_event_path, style: "display: inline-block; margin-bottom: 20px;" %>
+<% else %>
+  <p><%= link_to "Sign up or Login to create an event", new_user_session_path %></p>
+<% end %>
+
+<% if @events.any? %>
+  <ul style="list-style: none; padding: 0;">
+    <% @events.each do |event| %>
+      <li style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+        <h2><%= link_to event.title, event_path(event) %></h2>
+        <p><strong>Date:</strong> <%= event.date.strftime("%B %d, %Y %I:%M %p") %></p>
+        <p><strong>Location:</strong> <%= event.location %></p>
+        <p><strong>Created by:</strong> <%= event.creator.username %></p>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No events yet. <% if user_signed_in? %>Be the first to <%= link_to "create one", new_event_path %>!<% end %></p>
+<% end %>

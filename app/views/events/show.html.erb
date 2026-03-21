@@ -1,2 +1,10 @@
 <h1>Events#show</h1>
 <p>Find me in app/views/events/show.html.erb</p>
+
+<h1><%= @event.title %></h1>
+
+<p><strong>Location:</strong> <%= @event.location %></p>
+<p><strong>Date:</strong> <%= @event.date.strftime("%B %d, %Y") %></p>
+<p><strong>Created by:</strong> <%= @event.creator.username %></p>
+
+<%= link_to "Back to Events", events_path, style: "display: block; margin-top: 15px;" %>
