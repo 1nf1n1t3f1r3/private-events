@@ -53,7 +53,7 @@
 </ul>
 
 <h2>Pending Invitations</h2>
-<% pending = @user.event_invitations.where(status: "pending") %>
+<% pending = current_user.event_invitations.where(status: "pending") %>
 <% if pending.any? %>
   <ul>
     <% pending.each do |invite| %>
@@ -65,5 +65,5 @@
     <% end %>
   </ul>
 <% else %>
-  <p>No pending invitations.</p>
+  <p>No pending invitations, or not logged in as this profile.</p>
 <% end %>
